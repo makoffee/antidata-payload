@@ -68,6 +68,10 @@ export async function generateMetadata({ params: paramsPromise }: Args): Promise
   }
 }
 
+// Only the slugs built at deploy time exist. Any other URL (bots probing /wp-login.php, /.env...)
+// is a plain 404 that never touches the database, so scanners can't wake Neon.
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const { totalDocs } = await payload.count({
