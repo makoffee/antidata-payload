@@ -5,6 +5,9 @@ import { unstable_cache } from 'next/cache'
 
 import { getServerSideURL } from '@/utilities/getURL'
 
+// Built at deploy time, never on a visit
+export const dynamic = 'force-static'
+
 const getPortfolioSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })

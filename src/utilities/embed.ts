@@ -30,7 +30,7 @@ export const toFigmaEmbedUrl = (input: string): string | null => {
 /**
  * Checks whether a site lets other sites show it in an iframe. Many sites forbid it with
  * X-Frame-Options or CSP frame-ancestors, and the browser then shows an empty box, so we check
- * up front and fall back to the cover image instead. The result is cached for an hour.
+ * up front and fall back to the cover image instead. The result is fixed at build time.
  */
 export const canEmbed = async (src: string): Promise<boolean> => {
   try {
@@ -38,7 +38,9 @@ export const canEmbed = async (src: string): Promise<boolean> => {
       method: 'GET',
       redirect: 'follow',
       signal: AbortSignal.timeout(4000),
-      next: { revalidate: 3600 },
+      // Checked once per deploy. A revalidate timer would rebuild the project page (and query
+      // the database) on the first visit after it expires.
+      cache: 'force-cache',
     })
     // Headers are all we need
     res.body?.cancel().catch(() => {})
