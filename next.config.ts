@@ -84,6 +84,14 @@ const nextConfig: NextConfig = {
           { source: '/api/:path*', destination: BLOCKED },
           { source: '/next/preview', destination: BLOCKED },
           { source: '/next/exit-preview', destination: BLOCKED },
+          // /search queries the database on every request. Only let it run when the request comes
+          // from a page on this site (browsers send Sec-Fetch-Site: same-origin for the header
+          // link and the search box); bots and scripts requesting it directly get a 404.
+          {
+            source: '/search',
+            missing: [{ type: 'header', key: 'sec-fetch-site', value: 'same-origin' }],
+            destination: BLOCKED,
+          },
         ]
       : [],
     afterFiles: [],
