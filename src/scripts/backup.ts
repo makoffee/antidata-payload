@@ -3,8 +3,9 @@
  *
  *   npm run backup
  *
- * Read-only: it never writes to the database. Media files themselves live in Vercel Blob
- * and are not copied; the backup keeps their filenames and URLs.
+ * Read-only: it never writes to the database. Media files are not copied (they are committed in
+ * public/media); the backup keeps their filenames and URLs. It is a content export, not a full
+ * restore: no password hashes or version history. For that, take a pg_dump (see WORKFLOW.md).
  */
 import fs from 'fs'
 import path from 'path'

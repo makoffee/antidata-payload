@@ -56,6 +56,23 @@ Final safety net: Neon point-in-time restore (check the plan's restore window in
 - No seed (the template's seed button was removed because it overwrites real content) and `push: false`: schema changes only through migrations.
 - Dev uses webpack with file polling because the default Turbopack watcher misses in-place saves when the project folder is synced by a cloud-drive app such as Dropbox. If edits stop showing, restart `npm run dev`; restart it after any local `npm run build` too.
 
+## Backups and being locked out of the database
+
+Two kinds of copy, both git-ignored or kept outside the repo (they hold contact submissions and login hashes):
+
+- **Full dump** (restorable on any Postgres 15+, includes users, version history and settings). Needs `brew install libpq`, and the Neon compute must be awake, so take it before the monthly compute runs out:
+  `$(brew --prefix libpq)/bin/pg_dump -Fc --no-owner --no-acl "$(grep ^POSTGRES_URL= .env.local | cut -d= -f2- | tr -d '"')" -f ~/antidata-$(date +%F).dump`
+  Check it with `pg_restore --list <file> | head`. Keep it outside the repo and Dropbox project folder.
+- **`npm run backup`**: a JSON export of the content in `backups/`. Handy to read, but it has no users' password hashes and no version history, so it is not a full restore.
+
+If Neon compute runs out the live site keeps serving its last good deploy (it is static). What stops: new builds, local editing and contact-form saving, until the quota resets. To keep working:
+
+1. Create an empty Postgres (a new free Neon project, another host, or local Postgres 15+).
+2. `pg_restore --no-owner --no-acl -d "<new connection string>" ~/antidata-<date>.dump`
+3. Point `POSTGRES_URL` at it in `.env.local` (local) and in Vercel (production), then `npm run migrate:status` to confirm it is current.
+
+Compute is spent by anything that connects: local `npm run dev`, backup and migrate, deploy builds, and contact-form submissions. Visits to the live site should not (no revalidate timers, unknown URLs 404 without a query, `/search` only answers the site's own pages).
+
 ## Media (images)
 
 Images are static files in `public/media/` (committed to git, served by Vercel's CDN at `/media/<name>`).
