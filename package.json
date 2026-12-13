@@ -19,6 +19,7 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "ci": "payload migrate && npm run build",
     "media:verify": "node --env-file=.env.local scripts/media-verify.mjs",
+    "replace-media": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/replace-media.ts",
     "backup": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/backup.ts",
     "typecheck": "tsc --noEmit",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",

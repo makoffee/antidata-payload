@@ -21,7 +21,7 @@ export const ProjectCard: React.FC<{
 
   return (
     <Link className={cn('group block', className)} href={`/portfolio/${slug}`}>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+      <div className="relative aspect-video overflow-hidden rounded-lg bg-muted">
         {coverImage && typeof coverImage === 'object' && (
           <Media
             fill

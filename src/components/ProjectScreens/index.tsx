@@ -18,7 +18,8 @@ const columnClasses: Record<number, string> = {
 }
 
 // A case study's screens (e.g. wireframes) side by side in frosted cards over a branded banner,
-// matching the Cards block. The screens stay small: they show structure, not detail.
+// matching the Cards block. Each image keeps its own proportions (never cropped), so tall and short
+// screens sit side by side, top-aligned.
 export const ProjectScreens: React.FC<{
   className?: string
   screens: NonNullable<Project['screens']>
@@ -39,26 +40,37 @@ export const ProjectScreens: React.FC<{
         className,
       )}
     >
-      {background && <SectionBackground resource={background} />}
+      {background && (
+        <SectionBackground
+          invertInLight={!screens.keepBackgroundInLightMode}
+          resource={background}
+        />
+      )}
 
       <div className="container">
         {(screens.heading || screens.text) && (
           <Reveal className="mb-12 max-w-[48rem]">
-            {screens.heading && (
-              <h2 className={sectionHeadingClass} id="project-screens">
-                {screens.heading}
-              </h2>
-            )}
-            {screens.text && <p className={sectionTextClass}>{screens.text}</p>}
+            {/* With the invert disabled the banner stays dark in light mode, so the intro gets the dark theme */}
+            <div
+              className={screens.keepBackgroundInLightMode ? 'text-foreground' : undefined}
+              data-theme={screens.keepBackgroundInLightMode ? 'dark' : undefined}
+            >
+              {screens.heading && (
+                <h2 className={sectionHeadingClass} id="project-screens">
+                  {screens.heading}
+                </h2>
+              )}
+              {screens.text && <p className={sectionTextClass}>{screens.text}</p>}
+            </div>
           </Reveal>
         )}
 
-        <ul className={cn('grid gap-6', columnClasses[Math.min(items.length, 4)])}>
+        <ul className={cn('grid items-start gap-6', columnClasses[Math.min(items.length, 4)])}>
           {items.map(({ id, label, image }, index) => (
             <li key={id ?? index}>
               <RevealCard
                 className={cn(
-                  'h-full overflow-hidden',
+                  'overflow-hidden',
                   // Frosted glass over the banner image, light or dark with the theme
                   background &&
                     'border-white/60 bg-white/45 shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.06]',
@@ -69,10 +81,9 @@ export const ProjectScreens: React.FC<{
                   <CardTitle className="text-base font-medium">{label}</CardTitle>
                 </CardHeader>
                 <div className="px-4 pb-4">
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-md border border-border/60 bg-muted">
+                  <div className="overflow-hidden rounded-md border border-border/60 bg-muted">
                     <Media
-                      fill
-                      imgClassName="object-cover object-top"
+                      imgClassName="block h-auto w-full"
                       resource={image as Exclude<typeof image, number>}
                       size="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     />

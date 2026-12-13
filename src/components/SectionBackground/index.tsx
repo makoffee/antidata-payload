@@ -24,7 +24,13 @@ async function getBackgroundStyle(): Promise<NonNullable<Appearance['backgroundS
   }
 }
 
-export const SectionBackground = async ({ resource }: { resource: MediaType }) => {
+export const SectionBackground = async ({
+  resource,
+  invertInLight = true,
+}: {
+  resource: MediaType
+  invertInLight?: boolean
+}) => {
   const style = await getBackgroundStyle()
 
   const { width, height } = resource
@@ -38,10 +44,15 @@ export const SectionBackground = async ({ resource }: { resource: MediaType }) =
       : `(max-aspect-ratio: ${width}/${height}) calc(120vh * ${ratio}), 100vw`
 
   const image = (
-    // Light mode flips a dark image into a bright one (invert + hue-rotate keeps its colours)
+    // Light mode flips a dark image into a bright one (invert + hue-rotate keeps its colours),
+    // unless the editor opted out
     <Media
       fill
-      imgClassName="object-cover invert hue-rotate-180 dark:invert-0 dark:hue-rotate-0"
+      imgClassName={
+        invertInLight
+          ? 'object-cover invert hue-rotate-180 dark:invert-0 dark:hue-rotate-0'
+          : 'object-cover'
+      }
       resource={resource}
       size={sizes}
     />
@@ -63,7 +74,14 @@ export const SectionBackground = async ({ resource }: { resource: MediaType }) =
         </ParallaxLayer>
       )}
       {/* Theme tint keeps headings readable on any image */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-background/30 dark:bg-background/45" />
+      <div
+        aria-hidden
+        className={
+          invertInLight
+            ? 'absolute inset-0 -z-10 bg-background/30 dark:bg-background/45'
+            : 'absolute inset-0 -z-10 dark:bg-background/45'
+        }
+      />
     </>
   )
 }

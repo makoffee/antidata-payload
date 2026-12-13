@@ -22,7 +22,7 @@ export const ProjectGallery: React.FC<{
           <Reveal className={cn(size !== 'half' && 'md:col-span-2')} key={id}>
             <figure>
               <Media
-                imgClassName="w-full h-auto rounded-lg"
+                imgClassName="h-auto w-full rounded-lg border border-black/10 shadow-sm dark:border-white/15"
                 resource={image}
                 size={size === 'half' ? '(max-width: 768px) 100vw, 50vw' : '100vw'}
               />

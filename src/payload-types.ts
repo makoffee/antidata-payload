@@ -200,6 +200,10 @@ export interface Project {
      * Optional. Dark or abstract images work best.
      */
     backgroundImage?: (number | null) | Media;
+    /**
+     * By default the banner is inverted to a bright version in light mode. Tick this to show the image as uploaded.
+     */
+    keepBackgroundInLightMode?: boolean | null;
     text?: string | null;
     items?:
       | {
@@ -1360,6 +1364,7 @@ export interface ProjectsSelect<T extends boolean = true> {
     | {
         heading?: T;
         backgroundImage?: T;
+        keepBackgroundInLightMode?: T;
         text?: T;
         items?:
           | T

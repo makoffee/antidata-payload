@@ -157,6 +157,16 @@ export const Projects: CollectionConfig<'projects'> = {
               ],
             },
             {
+              name: 'keepBackgroundInLightMode',
+              type: 'checkbox',
+              label: 'Disable light mode invert',
+              defaultValue: false,
+              admin: {
+                description:
+                  'By default the banner is inverted to a bright version in light mode. Tick this to show the image as uploaded.',
+              },
+            },
+            {
               name: 'text',
               type: 'textarea',
               label: 'Supporting text',

@@ -21,6 +21,7 @@ import * as migration_20261116_105422_admin_branding_two_fields from './20261116
 import * as migration_20261124_205531_security_settings_ from './20261124_205531_security_settings_';
 import * as migration_20261124_210539_payload_upgrade from './20261124_210539_payload_upgrade';
 import * as migration_20261125_010028_bot_response from './20261125_010028_bot_response';
+import * as migration_20261213_173724_screens_keep_background_light from './20261213_173724_screens_keep_background_light';
 
 export const migrations = [
   {
@@ -136,6 +137,11 @@ export const migrations = [
   {
     up: migration_20261125_010028_bot_response.up,
     down: migration_20261125_010028_bot_response.down,
-    name: '20261125_010028_bot_response'
+    name: '20261125_010028_bot_response',
+  },
+  {
+    up: migration_20261213_173724_screens_keep_background_light.up,
+    down: migration_20261213_173724_screens_keep_background_light.down,
+    name: '20261213_173724_screens_keep_background_light'
   },
 ];
