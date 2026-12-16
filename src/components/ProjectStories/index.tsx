@@ -76,7 +76,7 @@ const ProjectStoryCard: React.FC<{ project: ProjectCardData; priority?: boolean 
       <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-5 text-white">
         <h3 className="text-xl font-medium">{title}</h3>
-        {client && <p className="mt-1 text-sm text-white/70">{client}</p>}
+        {client && <p className="mt-1 truncate text-sm text-white/70">{client}</p>}
         {summary && <p className="mt-3 text-sm text-white/85 line-clamp-2">{summary}</p>}
       </div>
     </Link>
