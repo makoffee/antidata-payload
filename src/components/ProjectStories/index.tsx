@@ -28,7 +28,7 @@ export const ProjectStories: React.FC<{
           className="w-[78%] shrink-0 snap-start sm:w-[45%] md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]"
           key={project.id}
         >
-          <Reveal delay={(index % 4) * 0.06}>
+          <Reveal delay={(index % 4) * 0.06} lift={0}>
             <ProjectStoryCard priority={index < 4} project={project} />
           </Reveal>
         </li>
