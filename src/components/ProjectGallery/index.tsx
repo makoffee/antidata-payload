@@ -4,6 +4,7 @@ import { Reveal } from '@/components/Reveal'
 
 import type { Project } from '@/payload-types'
 
+import { GlassEdge } from '@/components/GlassEdge'
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
 
@@ -21,11 +22,13 @@ export const ProjectGallery: React.FC<{
         return (
           <Reveal className={cn(size !== 'half' && 'md:col-span-2')} key={id}>
             <figure>
-              <Media
-                imgClassName="h-auto w-full rounded-lg border border-black/10 shadow-sm dark:border-white/15"
-                resource={image}
-                size={size === 'half' ? '(max-width: 768px) 100vw, 50vw' : '100vw'}
-              />
+              <GlassEdge className="overflow-hidden rounded-lg shadow-sm">
+                <Media
+                  imgClassName="block h-auto w-full"
+                  resource={image}
+                  size={size === 'half' ? '(max-width: 768px) 100vw, 50vw' : '100vw'}
+                />
+              </GlassEdge>
               {caption && (
                 <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
               )}

@@ -69,11 +69,12 @@ export const ProjectScreens: React.FC<{
           {items.map(({ id, label, image }, index) => (
             <li key={id ?? index}>
               <RevealCard
+                glass={Boolean(background)}
                 className={cn(
                   'overflow-hidden',
                   // Frosted glass over the banner image, light or dark with the theme
                   background &&
-                    'border-white/60 bg-white/45 shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-white/[0.06]',
+                    'bg-white/45 shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:bg-white/[0.06]',
                 )}
                 delay={(index % 4) * 0.06}
               >

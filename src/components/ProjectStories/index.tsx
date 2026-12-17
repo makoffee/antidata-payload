@@ -5,6 +5,7 @@ import { Reveal } from '@/components/Reveal'
 
 import type { ProjectCardData } from '@/components/ProjectCard'
 
+import { GlassEdge } from '@/components/GlassEdge'
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
 
@@ -50,35 +51,37 @@ const ProjectStoryCard: React.FC<{ project: ProjectCardData; priority?: boolean 
   const zoom = 'transition-transform duration-700 ease-out group-hover:scale-105'
 
   return (
-    <Link
-      className="group relative isolate block aspect-[3/4] overflow-hidden rounded-2xl bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2"
-      href={`/portfolio/${slug}`}
-    >
-      {art && (
-        <>
-          {/* "App of the Day" style: a heavily blurred copy colours the card… */}
-          <div aria-hidden className="absolute inset-0 -z-10 scale-150 blur-3xl saturate-150">
-            <Media fill imgClassName="object-cover" resource={art} size="160px" />
-          </div>
-          {/* …and the artwork sits in a square safe zone that dissolves into it */}
-          <div className="absolute inset-x-0 top-0 aspect-square overflow-hidden [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
-            <Media
-              fill
-              imgClassName={cn('object-cover', story && 'object-top', zoom)}
-              priority={priority}
-              resource={art}
-              size={cardSize}
-            />
-          </div>
-        </>
-      )}
-      {/* Keeps the text readable on any colour */}
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-        <h3 className="text-xl font-medium">{title}</h3>
-        {client && <p className="mt-1 truncate text-sm text-white/70">{client}</p>}
-        {summary && <p className="mt-3 text-sm text-white/85 line-clamp-2">{summary}</p>}
-      </div>
-    </Link>
+    <GlassEdge className="rounded-2xl">
+      <Link
+        className="group relative isolate block aspect-[3/4] overflow-hidden rounded-2xl bg-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2"
+        href={`/portfolio/${slug}`}
+      >
+        {art && (
+          <>
+            {/* "App of the Day" style: a heavily blurred copy colours the card… */}
+            <div aria-hidden className="absolute inset-0 -z-10 scale-150 blur-3xl saturate-150">
+              <Media fill imgClassName="object-cover" resource={art} size="160px" />
+            </div>
+            {/* …and the artwork sits in a square safe zone that dissolves into it */}
+            <div className="absolute inset-x-0 top-0 aspect-square overflow-hidden [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
+              <Media
+                fill
+                imgClassName={cn('object-cover', story && 'object-top', zoom)}
+                priority={priority}
+                resource={art}
+                size={cardSize}
+              />
+            </div>
+          </>
+        )}
+        {/* Keeps the text readable on any colour */}
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+          <h3 className="text-xl font-medium">{title}</h3>
+          {client && <p className="mt-1 truncate text-sm text-white/70">{client}</p>}
+          {summary && <p className="mt-3 text-sm text-white/85 line-clamp-2">{summary}</p>}
+        </div>
+      </Link>
+    </GlassEdge>
   )
 }

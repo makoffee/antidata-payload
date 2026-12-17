@@ -29,7 +29,8 @@ export const CallToActionBlock: React.FC<CTABlockProps> = ({
       )}
       <div className="container">
         <RevealCard
-          className="mx-auto flex max-w-4xl flex-col gap-8 rounded-lg border border-white/60 bg-white/65 p-6 text-card-foreground shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-black/45 md:flex-row md:items-center md:justify-between md:p-8"
+          glass
+          className="mx-auto flex max-w-4xl flex-col gap-8 rounded-lg bg-white/65 p-6 text-card-foreground shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:bg-black/45 md:flex-row md:items-center md:justify-between md:p-8"
           delay={0.4}
         >
           <div className="flex max-w-[48rem] items-start gap-4">

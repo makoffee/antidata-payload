@@ -71,6 +71,7 @@ export const CardGridBlock: React.FC<CardGridBlockProps & { id?: string }> = ({
 
               const card = (
                 <RevealCard
+                  glass={Boolean(background)}
                   delay={(index % 3) * 0.06}
                   className={cn(
                     // Hover transition only; opacity is left to the scroll fade
@@ -78,7 +79,7 @@ export const CardGridBlock: React.FC<CardGridBlockProps & { id?: string }> = ({
                     'hover:-translate-y-1 hover:border-foreground/20 hover:shadow-lg',
                     // Frosted glass over the background image, light or dark with the theme
                     background &&
-                      'border-white/60 bg-white/45 shadow-sm backdrop-blur-xl backdrop-saturate-150 hover:bg-white/60 dark:border-white/10 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]',
+                      'bg-white/45 shadow-sm backdrop-blur-xl backdrop-saturate-150 hover:bg-white/60 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]',
                   )}
                 >
                   <CardHeader className="gap-4">

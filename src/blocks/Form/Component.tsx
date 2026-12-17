@@ -15,6 +15,7 @@ import type { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 
 import { fields } from './fields'
 import { DotMatrixSpinner } from '@/components/DotMatrixSpinner'
+import { GlassEdge } from '@/components/GlassEdge'
 import { Turnstile } from './Turnstile'
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
@@ -178,7 +179,7 @@ export const FormBlock: React.FC<
 
         {/* Same frosted card as the call-to-action block, around both the form and the confirmation */}
         <div className="lg:col-span-2 lg:col-start-2">
-          <div className="rounded-lg border border-white/60 bg-white/65 p-5 text-card-foreground shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-black/45 sm:p-6 md:p-8">
+          <GlassEdge className="rounded-lg bg-white/65 p-5 text-card-foreground shadow-sm backdrop-blur-xl backdrop-saturate-150 dark:bg-black/45 sm:p-6 md:p-8">
             <FormProvider {...formMethods}>
               {hasSubmitted && confirmationType === 'message' && (
                 <div
@@ -367,7 +368,7 @@ export const FormBlock: React.FC<
                 </form>
               )}
             </FormProvider>
-          </div>
+          </GlassEdge>
 
           {/* Full privacy wording, under the card so it does not push the submit button down */}
           {!hasSubmitted && (

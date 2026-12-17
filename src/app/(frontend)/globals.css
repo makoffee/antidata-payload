@@ -10,6 +10,79 @@
 @custom-variant xl (@media (width >= theme(--breakpoint-xl)));
 @custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
 
+@layer utilities {
+  /* Glass edge: a hairline gradient ring drawn inside the element (put on a relative, rounded box).
+     Light catches the top and bottom edges and fades out through the middle,
+     so it reads as a bevel instead of one flat line. Tune with --glass-edge-* on the element. */
+  .glass-edge {
+    position: relative;
+    --glass-edge-width: 1px;
+    --glass-edge-hi: rgb(255 255 255 / 0.22);
+    --glass-edge-lo: rgb(255 255 255 / 0.22);
+    --glass-edge-mid: rgb(255 255 255 / 0.02);
+  }
+  .glass-edge::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--glass-edge-width);
+    pointer-events: none;
+    z-index: 1; /* above positioned children (e.g. a relative link/card inside) */
+    background: linear-gradient(
+      180deg,
+      var(--glass-edge-hi) 0%,
+      var(--glass-edge-mid) 30%,
+      var(--glass-edge-mid) 70%,
+      var(--glass-edge-lo) 100%
+    );
+    /* Keep only the padding ring: paint the gradient everywhere, then punch out the content box */
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  /* Pointer-follow spotlight (GlassEdge component sets --mx/--my/--glass-edge-follow) */
+  .glass-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--glass-edge-width);
+    pointer-events: none;
+    z-index: 1; /* above positioned children (e.g. a relative link/card inside) */
+    opacity: var(--glass-edge-follow, 0);
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      var(--glass-edge-radius) circle at var(--mx, 50%) var(--my, 50%),
+      var(--glass-edge-spot),
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .glass-edge {
+    --glass-edge-radius: 420px;
+    --glass-edge-spot: rgb(255 255 255 / 0.4);
+  }
+  [data-theme='dark'] .glass-edge {
+    --glass-edge-spot: rgb(255 255 255 / 0.25);
+    --glass-edge-hi: rgb(255 255 255 / 0.15);
+    --glass-edge-lo: rgb(255 255 255 / 0.15);
+    --glass-edge-mid: rgb(255 255 255 / 0.01);
+  }
+}
+
 @layer base {
   h1,
   h2,
